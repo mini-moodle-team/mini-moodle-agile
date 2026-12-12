@@ -4,7 +4,7 @@ import sqlite3
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
-from app.models import accessible_course, create_course, get_db
+from app.models import accessible_course, course_members, create_course, get_db
 from app.routes.auth import login_required, teacher_required
 
 bp = Blueprint("courses", __name__)
@@ -51,7 +51,7 @@ def members(course_id):
     course = accessible_course(course_id, g.user)
     if course is None:
         abort(404)
-    return render_template("course_members.html", course=course)
+    return render_template("course_members.html", course=course, members=course_members(course_id))
 
 
 @bp.get("/courses/<int:course_id>")
