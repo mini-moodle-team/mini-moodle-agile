@@ -3,7 +3,7 @@
 ## 專案目的
 
 本專案為軟體工程課程的 Agile + AI 期中專案，由 3 人團隊於約 2 週內開發簡化版 Moodle。
-目前功能包含教師與學生登入、教師建立課程、學生使用課碼加入課程、課程公告（教師可修改）、教師建立作業及課程留言板。
+目前功能包含教師與學生註冊及登入、教師建立課程、學生使用課碼加入課程、課程公告（教師可修改）、教師建立作業及課程留言板。
 
 ## 技術選擇
 
@@ -24,7 +24,7 @@ Mini-moodle/
 │   ├── models.py            # 資料模型與資料存取
 │   ├── routes/
 │   │   ├── __init__.py      # 功能路由套件
-│   │   ├── auth.py          # 登入功能
+│   │   ├── auth.py          # 註冊與登入功能
 │   │   ├── courses.py       # 課程功能
 │   │   ├── announcements.py # 公告功能
 │   │   ├── assignments.py   # 作業功能
@@ -32,6 +32,7 @@ Mini-moodle/
 │   ├── templates/
 │   │   ├── base.html         # 共用頁面模板
 │   │   ├── login.html        # 登入頁面
+│   │   ├── register.html     # 註冊頁面
 │   │   ├── dashboard.html    # 首頁
 │   │   ├── course_new.html   # 建立課程
 │   │   ├── course_detail.html # 課程頁面
@@ -40,6 +41,7 @@ Mini-moodle/
 │       └── css/
 │           └── style.css    # 共用樣式
 ├── tests/
+│   ├── test_registration.py # 註冊測試
 │   ├── __init__.py
 │   └── test_app.py          # 功能測試
 ├── docs/
@@ -73,7 +75,7 @@ python3 -m venv .venv
 
 ## 啟動方式
 
-先建立帳號，執行兩次並分別選擇 `teacher` 和 `student`：
+啟動後可從首頁或登入頁進入註冊頁面，選擇學生或教師身分建立帳號。也可透過以下指令建立帳號：
 
 Windows PowerShell：
 
