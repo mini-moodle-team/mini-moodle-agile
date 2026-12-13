@@ -44,10 +44,10 @@ Mini-moodle/
 │       └── css/
 │           └── style.css    # 共用樣式
 ├── tests/
-│   ├── test_registration.py # 註冊測試
 │   ├── __init__.py
+│   ├── test_app.py          # 功能測試
 │   ├── test_course_members.py # 課程成員測試
-│   └── test_app.py          # 功能測試
+│   └── test_registration.py # 註冊測試
 ├── docs/
 │   ├── requirements.md      # 需求說明
 │   ├── user_stories.md      # 使用者故事
@@ -79,7 +79,7 @@ python3 -m venv .venv
 
 ## 啟動方式
 
-啟動後可從首頁或登入頁進入註冊頁面，選擇學生或教師身分建立帳號。也可透過以下指令建立帳號：
+帳號也可透過以下指令建立：
 
 Windows PowerShell：
 
@@ -105,7 +105,7 @@ macOS / Linux：
 .venv/bin/python run.py
 ```
 
-資料庫會建立在 `instance/mini_moodle.sqlite3`。開啟 <http://127.0.0.1:5000/> 登入，按 `Ctrl+C` 停止伺服器。
+資料庫會建立在 `instance/mini_moodle.sqlite3`。開啟 <http://127.0.0.1:5000/> 註冊或登入，按 `Ctrl+C` 停止伺服器。
 
 ## 執行測試
 

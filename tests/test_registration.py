@@ -134,3 +134,31 @@ class RegistrationTests(unittest.TestCase):
                 response = self.register(csrf_token=token)
                 self.assertEqual(response.status_code, 400)
                 self.assertEqual(len(self.users()), 0)
+
+    def test_logged_in_users_are_redirected_and_cannot_create_another_account(self):
+        for role in ("student", "teacher"):
+            with self.subTest(role=role):
+                self.client = self.app.test_client()
+                username = f"existing-{role}"
+                self.register(username=username, role=role)
+                login = self.client.post("/login", data={
+                    "username": username, "password": "Secret123",
+                    "csrf_token": self.token("/login"),
+                })
+                self.assertEqual(login.status_code, 302)
+                with self.client.session_transaction() as session:
+                    user_id = session["user_id"]
+                before = [dict(user) for user in self.users()]
+                get_response = self.client.get("/register")
+                self.assertEqual(get_response.status_code, 302)
+                self.assertEqual(get_response.headers["Location"], "/")
+                post_response = self.client.post("/register", data={
+                    "username": "unexpected-account", "password": "Secret123",
+                    "confirm_password": "Secret123", "role": "teacher",
+                    "csrf_token": self.token("/"),
+                })
+                self.assertEqual(post_response.status_code, 302)
+                self.assertEqual(post_response.headers["Location"], "/")
+                self.assertEqual([dict(user) for user in self.users()], before)
+                with self.client.session_transaction() as session:
+                    self.assertEqual(session["user_id"], user_id)
