@@ -5,6 +5,7 @@
 | Epic | Story | 目前目標 | 本地對應 |
 | --- | --- | --- | --- |
 | MM-5 登入 | [MM-1](https://jiangguancih42173217amy.atlassian.net/browse/MM-1) | 教師與學生以有效帳密登入，依角色限制功能，錯誤帳密提示 | `app/routes/auth.py` |
+| 待 PO 確認 | 使用者註冊（Jira 編號待 PO 確認） | 新使用者選擇學生或教師身分註冊，驗證必填欄位、名稱唯一性、確認密碼及 6–20 位且含英文字母與數字的密碼，成功後可登入 | `app/routes/auth.py` |
 | MM-6 課程 | [MM-2](https://jiangguancih42173217amy.atlassian.net/browse/MM-2) | 教師建立課程：名稱、描述、非空名稱、清單顯示、2 大寫字母 + 7 數字課碼 | `app/routes/courses.py` |
 | MM-6 課程 | [MM-9](https://jiangguancih42173217amy.atlassian.net/browse/MM-9) | 學生輸入課碼後加入並查看課程內容 | `app/routes/courses.py` |
 | MM-7 公告 | [MM-3](https://jiangguancih42173217amy.atlassian.net/browse/MM-3) | 該課教師發布及修改公告，學生可查看但不能修改 | `app/routes/announcements.py` |
@@ -15,9 +16,11 @@
 
 1. **MM-2 描述貼錯**：已在 Jira 將誤貼的公告敘述改為建課目標，保留原有驗收條件。
 2. **MM-9 驗收條件不足**：已在 Jira 補上不存在課碼提示、重複加入，以及未加入者不可看課程內容；本地原型與測試涵蓋這三項。
-3. **MM-1 帳號來源未定**：Jira 只要求「有效帳密」，沒有指定註冊或帳號管理流程。本地原型以管理者指令建立帳號，避免自行發明公開註冊功能。
+3. **MM-1 帳號來源已處理**：由註冊 story 提供學生與教師帳號註冊流程，也保留本機管理指令建立帳號。註冊 story 的 Jira 編號待 PO 確認。
 4. **MM-3 的「修改」範圍**：已在 Jira 補上「該課教師可修改標題與內容」，本地原型也已實作並測試；不含刪除及版本歷史。
 5. **Sprint 證據尚未形成**：檢視時五個 Story 都在 backlog，無故事點、受託人或 Sprint。估點與承諾應由團隊決定，不能用 AI 的數值直接代替。
+6. **使用者名稱大小寫待 PO 確認**：目前區分大小寫，`Alice` 與 `alice` 可同時註冊並分別登入，是否改為不區分大小寫仍待 PO 決定。
+7. **教師註冊政策待 PO 確認**：目前任何新使用者都可自行選擇教師身分註冊，教師只能管理自己建立的課程。是否增加教師審核流程仍待 PO 決定。
 
 ## 本地驗收結果與限制
 
