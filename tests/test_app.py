@@ -71,7 +71,7 @@ class AppStoryTests(unittest.TestCase):
 
     def test_login_roles_and_invalid_credentials(self):
         invalid = self.login(self.client, "teacher", "wrong")
-        self.assertIn("帳號或密碼錯誤", invalid.get_data(as_text=True))
+        self.assertIn("使用者名稱或密碼錯誤", invalid.get_data(as_text=True))
         self.assertEqual(self.client.get("/courses/new").status_code, 302)
         self.login(self.client, "student", "student-pass")
         self.assertIn("學生", self.client.get("/").get_data(as_text=True))
