@@ -168,7 +168,7 @@ def own_submission(assignment_id, student_id):
 
 
 def upload_limit_message():
-    return f"檔案超過 {current_app.config['MAX_UPLOAD_BYTES'] // 1024} KB"
+    return f"檔案超過 {current_app.config['MAX_UPLOAD_BYTES'] // 1024 ** 2} MB"
 
 
 def submit_assignment(assignment, student_id, upload, now=None):

@@ -16,7 +16,7 @@
       {% if not closed %}
         <form method="post" action="{{ url_for('assignments.submit', course_id=course['id'], assignment_id=assignment['id']) }}" enctype="multipart/form-data" class="composer">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-          <div class="mb-3"><label class="form-label" for="submission-file">作業檔案</label><input class="form-control" id="submission-file" name="file" type="file" accept="{% for ext in allowed_extensions %}.{{ ext }}{% if not loop.last %},{% endif %}{% endfor %}" required><div class="form-text">接受 {{ allowed_extensions|join('、') }}，上限 {{ max_upload_kb }} KB</div></div>
+          <div class="mb-3"><label class="form-label" for="submission-file">作業檔案</label><input class="form-control" id="submission-file" name="file" type="file" accept="{% for ext in allowed_extensions %}.{{ ext }}{% if not loop.last %},{% endif %}{% endfor %}" required><div class="form-text">接受 {{ allowed_extensions|join('、') }}，上限 {{ max_upload_mb }} MB</div></div>
           <button class="btn btn-primary" type="submit">{{ '重新繳交' if submission else '繳交' }}</button>
         </form>
       {% endif %}

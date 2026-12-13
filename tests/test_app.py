@@ -316,6 +316,16 @@ class AppStoryTests(unittest.TestCase):
             "csrf_token": self.csrf(self.client)
         }).status_code, 403)
 
+    def test_submission_up_to_the_size_limit_is_accepted(self):
+        course_id, assignment_id, _code, student = self.enrolled_assignment(
+            datetime.now(timezone.utc) + timedelta(days=1)
+        )
+        url = f"/courses/{course_id}/assignments/{assignment_id}"
+        self.assertIn("上限 10 MB", student.get(url).get_data(as_text=True))
+        html = self.upload(student, url, b"x" * (10 * 1024 * 1024), "report.pdf").get_data(as_text=True)
+        self.assertIn("report.pdf", html)
+        self.assertEqual(self.uploaded_files()[0].stat().st_size, 10 * 1024 * 1024)
+
     def test_invalid_or_late_submission_creates_nothing(self):
         course_id, assignment_id, _code, student = self.enrolled_assignment(
             datetime.now(timezone.utc) + timedelta(days=1)
@@ -324,8 +334,8 @@ class AppStoryTests(unittest.TestCase):
         cases = [
             (b"x", "virus.exe", "只接受 pdf、docx、zip、txt 檔案"),
             (b"x", "", "請選擇要繳交的檔案"),
-            (b"x" * (120 * 1024), "big.pdf", "檔案超過 100 KB"),
-            (b"x" * (300 * 1024), "huge.pdf", "檔案超過 100 KB"),
+            (b"x" * (10 * 1024 * 1024 + 1), "big.pdf", "檔案超過 10 MB"),
+            (b"x" * (11 * 1024 * 1024), "huge.pdf", "檔案超過 10 MB"),
         ]
         for content, filename, message in cases:
             self.assertIn(message, self.upload(student, url, content, filename).get_data(as_text=True))

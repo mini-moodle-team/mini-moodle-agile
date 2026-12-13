@@ -53,7 +53,7 @@ def detail(course_id, assignment_id):
         submission=submission,
         closed=past_due(assignment),
         allowed_extensions=current_app.config["ALLOWED_EXTENSIONS"],
-        max_upload_kb=current_app.config["MAX_UPLOAD_BYTES"] // 1024,
+        max_upload_mb=current_app.config["MAX_UPLOAD_BYTES"] // 1024 ** 2,
     )
 
 
