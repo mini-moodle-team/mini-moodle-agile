@@ -1,4 +1,4 @@
-"""Teacher assignments within an owned course and student file submissions."""
+"""Teacher assignments within an owned course, student file submissions, and grading."""
 
 from flask import (
     Blueprint, abort, current_app, flash, g, redirect, render_template, request,
@@ -6,8 +6,8 @@ from flask import (
 )
 
 from app.models import (
-    accessible_course, course_assignment, create_assignment, own_submission, past_due,
-    submit_assignment,
+    accessible_course, assignment_submissions, course_assignment, create_assignment,
+    grade_submission, own_submission, past_due, submit_assignment,
 )
 from app.routes.auth import login_required, teacher_required
 
@@ -43,14 +43,14 @@ def member_assignment(course_id, assignment_id):
 @login_required
 def detail(course_id, assignment_id):
     course, assignment = member_assignment(course_id, assignment_id)
-    submission = (
-        own_submission(assignment_id, g.user["id"]) if g.user["role"] == "student" else None
-    )
+    is_student = g.user["role"] == "student"
+    submission = own_submission(assignment_id, g.user["id"]) if is_student else None
     return render_template(
         "assignment_detail.html",
         course=course,
         assignment=assignment,
         submission=submission,
+        students=[] if is_student else assignment_submissions(assignment),
         closed=past_due(assignment),
         allowed_extensions=current_app.config["ALLOWED_EXTENSIONS"],
         max_upload_mb=current_app.config["MAX_UPLOAD_BYTES"] // 1024 ** 2,
@@ -77,7 +77,10 @@ def download(course_id, assignment_id):
     member_assignment(course_id, assignment_id)
     if g.user["role"] != "student":
         abort(403)
-    submission = own_submission(assignment_id, g.user["id"])
+    return send_submission(own_submission(assignment_id, g.user["id"]))
+
+
+def send_submission(submission):
     if submission is None:
         abort(404)
     return send_from_directory(
@@ -85,4 +88,47 @@ def download(course_id, assignment_id):
         submission["stored_name"],
         as_attachment=True,
         download_name=submission["original_name"],
+    )
+
+
+@bp.get("/courses/<int:course_id>/assignments/<int:assignment_id>/submissions/<int:student_id>")
+@teacher_required
+def download_student(course_id, assignment_id, student_id):
+    member_assignment(course_id, assignment_id)
+    return send_submission(own_submission(assignment_id, student_id))
+
+
+@bp.route(
+    "/courses/<int:course_id>/assignments/<int:assignment_id>/submissions/<int:student_id>/grade",
+    methods=["GET", "POST"],
+)
+@teacher_required
+def grade(course_id, assignment_id, student_id):
+    course, assignment = member_assignment(course_id, assignment_id)
+    submission = own_submission(assignment_id, student_id)
+    if submission is None:
+        abort(404)
+    score, feedback = submission["score"], submission["feedback"]
+    if request.method == "POST":
+        score = request.form.get("score", "")
+        feedback = request.form.get("feedback", "")
+        try:
+            grade_submission(
+                submission["id"], request.form.get("stored_name", ""), score, feedback
+            )
+            flash("批改結果已儲存", "success")
+            return redirect(
+                url_for("assignments.detail", course_id=course_id, assignment_id=assignment_id)
+            )
+        except ValueError as exc:
+            flash(str(exc), "danger")
+    return render_template(
+        "assignment_grade.html",
+        course=course,
+        assignment=assignment,
+        submission=submission,
+        score=score,
+        feedback=feedback,
+        score_min=current_app.config["SCORE_MIN"],
+        score_max=current_app.config["SCORE_MAX"],
     )

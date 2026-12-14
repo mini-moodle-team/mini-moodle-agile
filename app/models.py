@@ -63,6 +63,13 @@ CREATE TABLE IF NOT EXISTS submissions (
     submitted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (assignment_id, student_id)
 );
+CREATE TABLE IF NOT EXISTS grades (
+    submission_id INTEGER PRIMARY KEY REFERENCES submissions(id),
+    stored_name TEXT NOT NULL,
+    score INTEGER NOT NULL,
+    feedback TEXT NOT NULL DEFAULT '',
+    graded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 """
 
 
@@ -161,10 +168,49 @@ def past_due(assignment, now=None):
 
 
 def own_submission(assignment_id, student_id):
+    """A grade only counts for the file it was given to, so resubmitting drops it."""
     return get_db().execute(
-        "SELECT * FROM submissions WHERE assignment_id = ? AND student_id = ?",
+        "SELECT s.*, u.username, gr.score, gr.feedback, gr.graded_at FROM submissions s "
+        "JOIN users u ON u.id = s.student_id "
+        "LEFT JOIN grades gr ON gr.submission_id = s.id AND gr.stored_name = s.stored_name "
+        "WHERE s.assignment_id = ? AND s.student_id = ?",
         (assignment_id, student_id),
     ).fetchone()
+
+
+def assignment_submissions(assignment):
+    """Every enrolled student, including those who have not submitted."""
+    return get_db().execute(
+        "SELECT u.id AS student_id, u.username, s.original_name, s.submitted_at, "
+        "gr.score, gr.graded_at FROM enrollments e "
+        "JOIN users u ON u.id = e.student_id "
+        "LEFT JOIN submissions s ON s.student_id = u.id AND s.assignment_id = ? "
+        "LEFT JOIN grades gr ON gr.submission_id = s.id AND gr.stored_name = s.stored_name "
+        "WHERE e.course_id = ? ORDER BY u.username COLLATE NOCASE",
+        (assignment["id"], assignment["course_id"]),
+    ).fetchall()
+
+
+def grade_submission(submission_id, stored_name, score_input, feedback):
+    """Save only if stored_name, the file the teacher was shown, is still the latest one."""
+    low, high = current_app.config["SCORE_MIN"], current_app.config["SCORE_MAX"]
+    try:
+        score = int(score_input)
+    except ValueError:
+        score = None
+    if score is None or not low <= score <= high:
+        raise ValueError(f"成績須為 {low}–{high} 的整數")
+    db = get_db()
+    cursor = db.execute(
+        "INSERT INTO grades (submission_id, stored_name, score, feedback) "
+        "SELECT id, stored_name, ?, ? FROM submissions WHERE id = ? AND stored_name = ? "
+        "ON CONFLICT (submission_id) DO UPDATE SET stored_name = excluded.stored_name, "
+        "score = excluded.score, feedback = excluded.feedback, graded_at = CURRENT_TIMESTAMP",
+        (score, feedback.strip(), submission_id, stored_name),
+    )
+    db.commit()
+    if cursor.rowcount == 0:
+        raise ValueError("學生已重新繳交，請查看最新檔案後再批改")
 
 
 def upload_limit_message():
