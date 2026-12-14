@@ -10,6 +10,16 @@
       <h2 id="submission-title">我的繳交</h2>
       {% if submission %}
         <article class="content-item"><p>已繳交</p><a href="{{ url_for('assignments.download', course_id=course['id'], assignment_id=assignment['id']) }}">{{ submission['original_name'] }}</a><br><small>繳交時間：{{ submission['submitted_at']|taipei_time }}</small></article>
+        <article class="content-item">
+          {% if submission['graded_at'] %}
+            <p>已批改</p>
+            <p>成績：{{ submission['score'] }}</p>
+            {% if submission['feedback'] %}<p class="preserve-lines">{{ submission['feedback'] }}</p>{% endif %}
+            <small>批改時間：{{ submission['graded_at']|taipei_time }}</small>
+          {% else %}
+            <p>待批改</p>
+          {% endif %}
+        </article>
       {% else %}
         <p class="section-empty">未繳交</p>
       {% endif %}
@@ -19,6 +29,48 @@
           <div class="mb-3"><label class="form-label" for="submission-file">作業檔案</label><input class="form-control" id="submission-file" name="file" type="file" accept="{% for ext in allowed_extensions %}.{{ ext }}{% if not loop.last %},{% endif %}{% endfor %}" required><div class="form-text">接受 {{ allowed_extensions|join('、') }}，上限 {{ max_upload_mb }} MB</div></div>
           <button class="btn btn-primary" type="submit">{{ '重新繳交' if submission else '繳交' }}</button>
         </form>
+      {% endif %}
+    </section>
+  {% else %}
+    <section class="course-section" aria-labelledby="submissions-title">
+      <h2 id="submissions-title">學生繳交情況</h2>
+      {% if students %}
+        <div class="table-responsive position-relative">
+          <table class="table align-middle text-nowrap">
+            <caption class="visually-hidden">{{ assignment['title'] }}的學生繳交情況</caption>
+            <thead>
+              <tr>
+                <th scope="col">使用者名稱</th>
+                <th scope="col">繳交狀態</th>
+                <th scope="col">繳交時間</th>
+                <th scope="col">作業檔案</th>
+                <th scope="col">批改狀態</th>
+                <th scope="col">成績</th>
+                <th scope="col"><span class="visually-hidden">操作</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for student in students %}
+              <tr>
+                <td>{{ student['username'] }}</td>
+                {% if student['submitted_at'] %}
+                <td>已繳交</td>
+                <td>{{ student['submitted_at']|taipei_time }}</td>
+                <td class="text-wrap"><a href="{{ url_for('assignments.download_student', course_id=course['id'], assignment_id=assignment['id'], student_id=student['student_id']) }}">{{ student['original_name'] }}</a></td>
+                <td>{{ '已批改' if student['graded_at'] else '待批改' }}</td>
+                <td>{% if student['graded_at'] %}{{ student['score'] }}{% endif %}</td>
+                <td><a href="{{ url_for('assignments.grade', course_id=course['id'], assignment_id=assignment['id'], student_id=student['student_id']) }}">{{ '修改' if student['graded_at'] else '批改' }}</a></td>
+                {% else %}
+                <td>未繳交</td>
+                <td></td><td></td><td></td><td></td><td></td>
+                {% endif %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="section-empty">尚無學生</p>
       {% endif %}
     </section>
   {% endif %}

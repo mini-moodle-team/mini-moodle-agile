@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}批改作業{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('assignments.detail', course_id=course['id'], assignment_id=assignment['id']) }}">← 返回{{ assignment['title'] }}</a>
+  <div class="form-heading"><h1>批改作業</h1></div>
+  <article class="content-item mb-4">
+    <h3>{{ submission['username'] }}</h3>
+    <a href="{{ url_for('assignments.download_student', course_id=course['id'], assignment_id=assignment['id'], student_id=submission['student_id']) }}">{{ submission['original_name'] }}</a><br>
+    <small>繳交時間：{{ submission['submitted_at']|taipei_time }}</small>
+  </article>
+  <form method="post" class="form-narrow entry-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="stored_name" value="{{ submission['stored_name'] }}">
+    <div class="mb-3"><label class="form-label" for="grade-score">成績（{{ score_min }}–{{ score_max }}）</label><input class="form-control" id="grade-score" name="score" type="number" min="{{ score_min }}" max="{{ score_max }}" step="1" value="{{ score if score is not none else '' }}" required></div>
+    <div class="mb-4"><label class="form-label" for="grade-feedback">文字回饋</label><textarea class="form-control" id="grade-feedback" name="feedback" rows="5">{{ feedback or '' }}</textarea></div>
+    <button class="btn btn-primary" type="submit">儲存批改</button>
+  </form>
+{% endblock %}

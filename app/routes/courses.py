@@ -67,7 +67,12 @@ def detail(course_id):
         (course_id,),
     ).fetchall()
     assignments = db.execute(
-        "SELECT a.*, s.submitted_at, a.due_at < datetime('now') AS closed FROM assignments a "
+        "SELECT a.*, s.submitted_at, a.due_at < datetime('now') AS closed, "
+        "(SELECT COUNT(*) FROM enrollments e WHERE e.course_id = a.course_id) AS student_count, "
+        "(SELECT COUNT(*) FROM submissions x WHERE x.assignment_id = a.id) AS submitted_count, "
+        "(SELECT COUNT(*) FROM submissions x JOIN grades gr ON gr.submission_id = x.id "
+        "AND gr.stored_name = x.stored_name WHERE x.assignment_id = a.id) AS graded_count "
+        "FROM assignments a "
         "LEFT JOIN submissions s ON s.assignment_id = a.id AND s.student_id = ? "
         "WHERE a.course_id = ? ORDER BY a.due_at, a.id",
         (g.user["id"], course_id),
