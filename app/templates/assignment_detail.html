@@ -5,6 +5,13 @@
   <div class="course-heading"><h1>{{ assignment['title'] }}</h1>{% if assignment['description'] %}<p class="preserve-lines">{{ assignment['description'] }}</p>{% endif %}
   <div class="course-code">截止：{{ assignment['due_at']|taipei_time }}{% if closed %}｜已截止{% endif %}</div></div>
 
+  {% if g.user['role'] == 'teacher' %}
+    <div class="mb-4">
+      <a class="btn btn-outline-primary" href="{{ url_for('assignments.edit', course_id=course['id'], assignment_id=assignment['id']) }}">修改作業</a>
+      <a class="btn btn-outline-danger ms-2" href="{{ url_for('assignments.delete', course_id=course['id'], assignment_id=assignment['id']) }}">刪除作業</a>
+    </div>
+  {% endif %}
+
   {% if g.user['role'] == 'student' %}
     <section class="course-section" aria-labelledby="submission-title">
       <h2 id="submission-title">我的繳交</h2>

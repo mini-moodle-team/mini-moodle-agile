@@ -7,7 +7,8 @@ from flask import (
 
 from app.models import (
     accessible_course, assignment_submissions, course_assignment, create_assignment,
-    grade_submission, own_submission, past_due, submit_assignment,
+    delete_assignment, due_input_value, get_db, grade_submission, own_submission, past_due,
+    submit_assignment, update_assignment,
 )
 from app.routes.auth import login_required, teacher_required
 
@@ -54,6 +55,49 @@ def detail(course_id, assignment_id):
         closed=past_due(assignment),
         allowed_extensions=current_app.config["ALLOWED_EXTENSIONS"],
         max_upload_mb=current_app.config["MAX_UPLOAD_BYTES"] // 1024 ** 2,
+    )
+
+
+@bp.route(
+    "/courses/<int:course_id>/assignments/<int:assignment_id>/edit", methods=["GET", "POST"]
+)
+@teacher_required
+def edit(course_id, assignment_id):
+    course, assignment = member_assignment(course_id, assignment_id)
+    form = {
+        "title": assignment["title"],
+        "description": assignment["description"],
+        "due_at": due_input_value(assignment["due_at"]),
+    }
+    if request.method == "POST":
+        form = {key: request.form.get(key, "") for key in form}
+        try:
+            update_assignment(assignment, form["title"], form["description"], form["due_at"])
+            flash("作業已更新", "success")
+            return redirect(
+                url_for("assignments.detail", course_id=course_id, assignment_id=assignment_id)
+            )
+        except ValueError as exc:
+            flash(str(exc), "danger")
+    return render_template("assignment_edit.html", course=course, assignment=assignment, form=form)
+
+
+@bp.route(
+    "/courses/<int:course_id>/assignments/<int:assignment_id>/delete", methods=["GET", "POST"]
+)
+@teacher_required
+def delete(course_id, assignment_id):
+    """GET asks for confirmation; only the POST from that page deletes."""
+    course, assignment = member_assignment(course_id, assignment_id)
+    if request.method == "POST":
+        delete_assignment(assignment)
+        flash("作業已刪除", "success")
+        return redirect(url_for("courses.detail", course_id=course_id))
+    submitted = get_db().execute(
+        "SELECT COUNT(*) FROM submissions WHERE assignment_id = ?", (assignment_id,)
+    ).fetchone()[0]
+    return render_template(
+        "assignment_delete.html", course=course, assignment=assignment, submitted=submitted
     )
 
 

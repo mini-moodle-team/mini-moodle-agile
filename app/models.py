@@ -135,8 +135,11 @@ def create_course(name, description, teacher_id):
     raise RuntimeError("無法產生不重複的課碼")
 
 
-def create_assignment(course_id, title, description, due_input, now=None):
-    """Store the deadline in UTC; the form's datetime-local value is Taiwan time."""
+def assignment_fields(title, description, due_input, now=None, current_due=None):
+    """Store the deadline in UTC; the form's datetime-local value is Taiwan time.
+
+    An unchanged deadline is not compared with now, so a closed assignment's text can be fixed.
+    """
     title = title.strip()
     if not title or not due_input:
         raise ValueError("作業標題與截止時間不可空白")
@@ -145,15 +148,60 @@ def create_assignment(course_id, title, description, due_input, now=None):
     except ValueError:
         raise ValueError("截止時間格式不正確") from None
     due_utc = due_local.astimezone(timezone.utc)
-    if due_utc < (now or datetime.now(timezone.utc)):
+    due_at = due_utc.strftime("%Y-%m-%d %H:%M:%S")
+    if due_at != current_due and due_utc < (now or datetime.now(timezone.utc)):
         raise ValueError("截止時間不可早於現在")
+    return title, description.strip(), due_at
+
+
+def due_input_value(due_at):
+    """The stored UTC deadline as a datetime-local value in Taiwan time."""
+    due = datetime.strptime(due_at, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    return due.astimezone(TAIPEI).strftime("%Y-%m-%dT%H:%M")
+
+
+def create_assignment(course_id, title, description, due_input, now=None):
     db = get_db()
     cursor = db.execute(
         "INSERT INTO assignments (course_id, title, description, due_at) VALUES (?, ?, ?, ?)",
-        (course_id, title, description.strip(), due_utc.strftime("%Y-%m-%d %H:%M:%S")),
+        (course_id, *assignment_fields(title, description, due_input, now)),
     )
     db.commit()
     return cursor.lastrowid
+
+
+def update_assignment(assignment, title, description, due_input, now=None):
+    """Submissions and grades stay as they are."""
+    fields = assignment_fields(title, description, due_input, now, assignment["due_at"])
+    db = get_db()
+    db.execute(
+        "UPDATE assignments SET title = ?, description = ?, due_at = ? WHERE id = ?",
+        (*fields, assignment["id"]),
+    )
+    db.commit()
+
+
+def delete_assignment(assignment):
+    """Remove the assignment with its submissions and grades, then the uploaded files."""
+    db = get_db()
+    stored_names = [
+        row["stored_name"] for row in db.execute(
+            "SELECT stored_name FROM submissions WHERE assignment_id = ?", (assignment["id"],)
+        )
+    ]
+    db.execute(
+        "DELETE FROM grades WHERE submission_id IN "
+        "(SELECT id FROM submissions WHERE assignment_id = ?)",
+        (assignment["id"],),
+    )
+    db.execute("DELETE FROM submissions WHERE assignment_id = ?", (assignment["id"],))
+    db.execute("DELETE FROM assignments WHERE id = ?", (assignment["id"],))
+    db.commit()
+    for stored_name in stored_names:
+        try:
+            os.remove(os.path.join(current_app.config["UPLOAD_FOLDER"], stored_name))
+        except FileNotFoundError:
+            pass
 
 
 def course_assignment(course_id, assignment_id):
