@@ -38,7 +38,7 @@ def login():
         password = request.form.get("password", "")
         user = get_db().execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
         if user is None or not check_password_hash(user["password_hash"], password):
-            flash("帳號或密碼錯誤", "danger")
+            flash("使用者名稱或密碼錯誤", "danger")
         else:
             session.clear()
             session["user_id"] = user["id"]
@@ -57,6 +57,7 @@ def register():
         password = request.form.get("password", "")
         confirmation = request.form.get("confirm_password", "")
         role = request.form.get("role", "")
+        error = None
         if not all(value.strip() for value in (username, password, confirmation, role)):
             error = "所有欄位皆為必填"
         elif role not in {"student", "teacher"}:
