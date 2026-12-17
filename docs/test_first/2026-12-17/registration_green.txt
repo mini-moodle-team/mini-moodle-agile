@@ -1,0 +1,16 @@
+test_ac01_home_and_login_have_registration_entry (tests.agent.test_registration.RegistrationAcceptanceTests.test_ac01_home_and_login_have_registration_entry) ... ok
+test_ac02_ac03_form_has_fields_csrf_and_only_two_roles (tests.agent.test_registration.RegistrationAcceptanceTests.test_ac02_ac03_form_has_fields_csrf_and_only_two_roles) ... ok
+test_ac04_missing_empty_and_whitespace_fields_are_rejected (tests.agent.test_registration.RegistrationAcceptanceTests.test_ac04_missing_empty_and_whitespace_fields_are_rejected) ... ok
+test_ac05_duplicate_username_is_rejected_without_overwriting_user (tests.agent.test_registration.RegistrationAcceptanceTests.test_ac05_duplicate_username_is_rejected_without_overwriting_user) ... ok
+test_ac06_confirmation_must_match (tests.agent.test_registration.RegistrationAcceptanceTests.test_ac06_confirmation_must_match) ... ok
+test_ac07_invalid_passwords_are_rejected_on_backend (tests.agent.test_registration.RegistrationAcceptanceTests.test_ac07_invalid_passwords_are_rejected_on_backend) ... ok
+test_ac07_password_boundaries_are_accepted (tests.agent.test_registration.RegistrationAcceptanceTests.test_ac07_password_boundaries_are_accepted) ... ok
+test_ac08_ac09_both_roles_can_register_and_login (tests.agent.test_registration.RegistrationAcceptanceTests.test_ac08_ac09_both_roles_can_register_and_login) ... ok
+test_ac10_tampered_roles_are_rejected_on_backend (tests.agent.test_registration.RegistrationAcceptanceTests.test_ac10_tampered_roles_are_rejected_on_backend) ... ok
+test_ac11_passwords_are_salted_hashes_and_support_login_verification (tests.agent.test_registration.RegistrationAcceptanceTests.test_ac11_passwords_are_salted_hashes_and_support_login_verification) ... ok
+test_security_missing_or_invalid_csrf_is_rejected (tests.agent.test_registration.RegistrationAcceptanceTests.test_security_missing_or_invalid_csrf_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.276s
+
+OK

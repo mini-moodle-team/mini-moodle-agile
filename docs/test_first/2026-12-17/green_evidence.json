@@ -1,0 +1,29 @@
+{
+  "red_commit": "e6aa4f3",
+  "human_review_commit": "c5e206a",
+  "reviewer": "姜冠慈",
+  "review_date": "2026-12-17",
+  "review_status": "Conditional Approval",
+  "condition": "Remove unspecified member ordering restriction",
+  "condition_verified": true,
+  "test_sha256_lf": {
+    "tests/agent/__init__.py": "56a821518751eaf1d307c09e3830db6768a5a91d018a456d17b2d3f6c1d1ed6f",
+    "tests/agent/support.py": "52dfc8013c3dafa46cc69ba193fffe598f8e14ba1742e8292015b2f43dba1090",
+    "tests/agent/test_course_members.py": "5e4deff89ae3194aab861bfc884ce92fe22ae73aadc293eb4464190b4fbb455c",
+    "tests/agent/test_registration.py": "e2e986053f0ed02e6234c453fb0c05d2e78e159a5a097e33142d3bc92dc01547"
+  },
+  "runs": {
+    "registration_green": {
+      "command": "python -m unittest tests.agent.test_registration -v",
+      "started_at_taipei": "2026-12-17T15:55:10.878596+08:00",
+      "elapsed_seconds": 1.59,
+      "exit_code": 0
+    },
+    "baseline_after_registration": {
+      "command": "python -m unittest tests.test_app -v",
+      "started_at_taipei": "2026-12-17T15:55:12.468632+08:00",
+      "elapsed_seconds": 3.932,
+      "exit_code": 0
+    }
+  }
+}
