@@ -16,9 +16,16 @@
         </tr>
       </thead>
       <tbody>
+        {% for member in members %}
+        <tr>
+          <td>{{ member['username'] }}</td>
+          <td>{{ '教師' if member['role'] == 'teacher' else '學生' }}</td>
+        </tr>
+        {% else %}
         <tr>
           <td class="section-empty" colspan="2">尚無成員</td>
         </tr>
+        {% endfor %}
       </tbody>
     </table>
   </div>

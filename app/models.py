@@ -120,6 +120,18 @@ def visible_courses(user):
     ).fetchall()
 
 
+def course_members(course_id):
+    return get_db().execute(
+        "SELECT u.username, u.role FROM users u "
+        "JOIN courses c ON c.teacher_id = u.id WHERE c.id = ? "
+        "UNION ALL "
+        "SELECT u.username, u.role FROM users u "
+        "JOIN enrollments e ON e.student_id = u.id "
+        "WHERE e.course_id = ? AND u.role = 'student'",
+        (course_id, course_id),
+    ).fetchall()
+
+
 def accessible_course(course_id, user):
     db = get_db()
     if user["role"] == "teacher":

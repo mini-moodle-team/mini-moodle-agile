@@ -27,7 +27,8 @@ Waterfall 組的 SDS、STS 與 SRS 追溯屬同一份作業的另一部分，由
 - 以使用者先前提供的 US-05 註冊與 US-07 課程成員驗收條件，新增 `tests/agent/test_registration.py` 與 `tests/agent/test_course_members.py`
 - AI 測試與共用 fixture 放在 `tests/agent/`。既有 `tests/test_app.py` 保留原狀，尚無本次可認定為人工獨立撰寫的對照測試
 - RED 證據、驗收條件對照與審閱欄位放在 `docs/test_first/2026-12-17/`
-- 本次不新增功能程式，先由人類審閱測試，再進入實作。尚未執行本輪 GREEN、mutation、重構、PR 或 Sprint 審查
+- 姜冠慈於 2026-12-17 條件式接受測試，條件為移除未指定的名單排序限制，已核對符合
+- 人工審閱後完成兩個 story 的 GREEN，24 項測試通過，所有已審閱測試保持不變。mutation、重構、本輪 PR、功能 diff 審閱與 PO 驗收仍待後續執行
 
 ## 建議實作次序
 

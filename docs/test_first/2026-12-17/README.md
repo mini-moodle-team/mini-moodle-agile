@@ -1,4 +1,4 @@
-# US-05 與 US-07 的 test-first RED 紀錄
+# US-05 與 US-07 的 test-first 紀錄
 
 ## 起點與來源
 
@@ -8,7 +8,7 @@
 - 功能規格：本次對話中使用者提供的 US-05 註冊 11 項及 US-07 課程成員 10 項驗收條件。US 編號沿用對話名稱，不自行指定 Jira 編號
 - 流程依據：`Final_Project_2026.pdf` 第 3、4、7、8 頁
 - 作者：Codex（GPT-6），屬 AI 撰寫測試
-- 狀態：姜冠慈於 2026-12-17 條件式接受測試，已核對排序限制移除，進入本輪 GREEN 實作
+- 狀態：姜冠慈於 2026-12-17 條件式接受測試，已核對排序限制移除，本輪 GREEN 共 24 項測試通過，功能 diff 尚待人工審閱
 
 原本功能已在其他分支完成過。本次從使用者指定回復的雛型建立新紀錄，不能回填成原始開發的 test-first 歷史。
 
@@ -85,12 +85,26 @@ RED 執行時，註冊雛型尚未接受有效 CSRF 的 POST，回應 405，表�
 | 測試是否符合驗收條件 | 人工確認涵蓋驗收條件、正常操作、異常輸入及邊界情境 |
 | 接受／拒絕及原因 | 部分接受 Conditional Approval，條件為移除原需求未指定的名單排序限制，已核對符合 |
 | RED 提交 | `e6aa4f3`，先於本輪功能實作 |
-| GREEN 提交與輸出 | 實作進行中 |
+| 審閱提交 | `c5e206a`，先於功能實作保存具名審閱原文與條件核對 |
+| GREEN 提交與輸出 | 註冊 `2e68428`，成員保存於本輪 `feat: implement course members against reviewed acceptance tests` 提交，輸出見下方 |
 | 核心模組 coverage 與 mutation score | 尚未量測 |
 | PR、review 與 PO 接受 | 尚未進行本輪流程 |
 
 人類審閱通過後，以 `evidence.json` 的 `test_sha256_lf` 核對測試內容。實作只修改功能程式，不透過改測試取得通過。如規格需要調整，另留審閱與版本紀錄。
 
 具名審閱原文及條件核對保留於 `human_review.md`。
+
+## GREEN 結果
+
+| 範圍 | 測試方法數 | 通過 | 失敗 | 證據 |
+| --- | --- | --- | --- | --- |
+| US-05 註冊 | 11 | 11 | 0 | `registration_green.txt` |
+| 註冊實作後的原有基線 | 6 | 6 | 0 | `baseline_after_registration.txt` |
+| US-07 成員 | 7 | 7 | 0 | `course_members_green.txt` |
+| 全部 | 24 | 24 | 0 | `all_green.txt` |
+
+執行命令、時間、結束碼、人工審閱與雜湊核對結果放在 `green_evidence.json`。`evidence.json` 保留 RED 當時的快照，不覆寫其中的歷史審閱狀態。
+
+所有 `tests/agent/*.py` 的 SHA-256 與 RED 紀錄相符，原有 `tests/test_app.py` 也未修改。條件式接受的名單排序問題未重新引入測試。下一步為人工審閱功能 diff、PO 驗收及後續測試品質與重構工作，尚未建立本輪 PR 或合併。
 
 本輪提示與回覆摘要存於 `conversation.md`。它是摘要，提交 agent PR 時仍需附完整對話逐字紀錄，不能以摘要取代作業要求的附錄。

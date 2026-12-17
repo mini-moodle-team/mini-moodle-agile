@@ -17,13 +17,50 @@
       "command": "python -m unittest tests.agent.test_registration -v",
       "started_at_taipei": "2026-12-17T15:55:10.878596+08:00",
       "elapsed_seconds": 1.59,
-      "exit_code": 0
+      "exit_code": 0,
+      "tests_run": 11
     },
     "baseline_after_registration": {
       "command": "python -m unittest tests.test_app -v",
       "started_at_taipei": "2026-12-17T15:55:12.468632+08:00",
       "elapsed_seconds": 3.932,
-      "exit_code": 0
+      "exit_code": 0,
+      "tests_run": 6
+    },
+    "course_members_green": {
+      "command": "python -m unittest tests.agent.test_course_members -v",
+      "started_at_taipei": "2026-12-17T15:56:10.916547+08:00",
+      "elapsed_seconds": 6.78,
+      "exit_code": 0,
+      "tests_run": 7
+    },
+    "all_green": {
+      "command": "python -m unittest discover -s tests -v",
+      "started_at_taipei": "2026-12-17T15:56:17.696487+08:00",
+      "elapsed_seconds": 12.049,
+      "exit_code": 0,
+      "tests_run": 24
     }
+  },
+  "registration_green_commit": "2e68428978ed6bb0873bba91fc3ac15d33b50b7c",
+  "reviewed_tests_unchanged": true,
+  "all_tests_green": true,
+  "application_sha256_lf": {
+    "app/__init__.py": "7ac77dd42c49b3cebe6290811d6f7e2a1f210c66a2604be3234db04691e369f1",
+    "app/models.py": "5205236db68c96d5aec5608d8f4794095a4f9822814d0fa1c92c6e4239901a95",
+    "app/routes/__init__.py": "9d624ca5f279fca171e58fd9bac5b40bd56a0e3f98990c58e4f943c561b6a672",
+    "app/routes/announcements.py": "a39d4f5a39194b331f029a999f3ade39783eed53c0fd65a3fbc51deb1384c342",
+    "app/routes/auth.py": "5f39297884e270c0425ffc36eaea1be84370b6ac696db5767b77bdf2699ed7af",
+    "app/routes/courses.py": "8d10b0406b22b444e171733e553b5c059a04d0c327328cb3c420bba8558064fc",
+    "app/routes/messages.py": "e8ae12209205a4f829cf19d7289a0125f9ce03ea0e1291850685702cc412e0ae",
+    "app/static/css/style.css": "e32d73395870007442cf2c8955d7ac9054397f9ab68fb4296bcf8e844edec9f6",
+    "app/templates/announcement_edit.html": "d393bca3bade575abcb026c84c230dfe70ba453279fabe9ef48f737e1c5f1db7",
+    "app/templates/base.html": "14659c45638252e5e9f057745dadcc3eda273f15de6f9fdc4863809102d132c9",
+    "app/templates/course_detail.html": "c50984c7e26c066fe64e043ac5a19081f471ec946d14fb97ce99d2a0b26ddd19",
+    "app/templates/course_members.html": "b273612af1d900e9e215b0325f0153c0b4a5a11c60521050cc153ebcc85a76b0",
+    "app/templates/course_new.html": "5fcbcdc7886596dc4d43b8b73facf63a3ad3ba726520b7e3bdb1fe2039840759",
+    "app/templates/dashboard.html": "e7c5f08b7c3798b14b222a2dcd3c1737904c4d09b764be1afd752275f2019803",
+    "app/templates/login.html": "d02e52d3d74bcc6acfae252c4c43271d44e5e31306b6605ae3889e0900541286",
+    "app/templates/register.html": "aeca8da0097309e4b935b40f2b876c37fe29a35e95fb3dd8a23a1975bcb07dac"
   }
 }
