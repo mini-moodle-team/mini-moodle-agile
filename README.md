@@ -3,7 +3,9 @@
 ## 專案目的
 
 本專案為軟體工程課程的 Agile + AI 期中專案，由 3 人團隊於約 2 週內開發簡化版 Moodle。
-目前功能包含教師與學生註冊及登入、教師建立課程、學生使用課碼加入課程、課程成員名單、課程公告（教師可修改）、教師建立作業及課程留言板。
+目前功能包含教師與學生註冊及登入、教師建立課程、學生使用課碼加入課程、課程公告（教師可修改）、教師建立、修改及刪除作業、學生上傳作業檔案、教師批改作業及課程留言板。
+
+課程教師與已加入的學生可從課程頁查看課程成員名單。
 
 ## 技術選擇
 
@@ -37,6 +39,10 @@ Mini-moodle/
 │   │   ├── course_new.html   # 建立課程
 │   │   ├── course_detail.html # 課程頁面
 │   │   ├── course_members.html # 課程成員名單
+│   │   ├── assignment_detail.html # 作業頁面與繳交
+│   │   ├── assignment_grade.html # 批改作業
+│   │   ├── assignment_edit.html # 修改作業
+│   │   ├── assignment_delete.html # 刪除作業確認
 │   │   └── announcement_edit.html # 修改公告
 │   └── static/
 │       └── css/
@@ -44,11 +50,10 @@ Mini-moodle/
 ├── tests/
 │   ├── __init__.py
 │   ├── test_app.py          # 功能測試
-│   └── agent/              # AI 撰寫的驗收測試
-│       ├── __init__.py
-│       ├── support.py
-│       ├── test_course_members.py
-│       └── test_registration.py
+│   ├── test_assignment_management.py # 作業修改與刪除測試
+│   ├── test_course_members.py # 課程成員測試
+│   ├── test_grading.py      # 批改測試
+│   └── test_registration.py # 註冊測試
 ├── docs/
 │   ├── requirements.md      # 需求說明
 │   ├── user_stories.md      # 使用者故事
@@ -106,7 +111,7 @@ macOS / Linux：
 .venv/bin/python run.py
 ```
 
-資料庫會建立在 `instance/mini_moodle.sqlite3`。開啟 <http://127.0.0.1:5000/> 註冊或登入，按 `Ctrl+C` 停止伺服器。
+資料庫會建立在 `instance/mini_moodle.sqlite3`，學生上傳的作業檔案存放在 `instance/uploads/`。開啟 <http://127.0.0.1:5000/> 註冊或登入，按 `Ctrl+C` 停止伺服器。
 
 ## 執行測試
 

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}修改作業{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('assignments.detail', course_id=course['id'], assignment_id=assignment['id']) }}">← 返回{{ assignment['title'] }}</a>
+  <div class="form-heading"><h1>修改作業</h1></div>
+  <form method="post" class="form-narrow entry-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="mb-3"><label class="form-label" for="assignment-title">標題</label><input class="form-control" id="assignment-title" name="title" value="{{ form['title'] }}" required></div>
+    <div class="mb-3"><label class="form-label" for="assignment-description">說明</label><textarea class="form-control" id="assignment-description" name="description" rows="4">{{ form['description'] }}</textarea></div>
+    <div class="mb-4"><label class="form-label" for="assignment-due">截止時間（台灣時間）</label><input class="form-control" id="assignment-due" name="due_at" type="datetime-local" value="{{ form['due_at'] }}" required></div>
+    <button class="btn btn-primary" type="submit">儲存作業</button>
+  </form>
+{% endblock %}

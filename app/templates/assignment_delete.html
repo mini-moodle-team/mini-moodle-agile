@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}刪除作業{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('assignments.detail', course_id=course['id'], assignment_id=assignment['id']) }}">← 返回{{ assignment['title'] }}</a>
+  <div class="form-heading"><h1>刪除作業</h1></div>
+  <form method="post" class="form-narrow entry-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <p>確定要刪除「{{ assignment['title'] }}」嗎？</p>
+    {% if submitted %}<p>學生已繳交的 {{ submitted }} 份作業檔案、成績及回饋會一併刪除，刪除後無法復原</p>{% else %}<p>刪除後無法復原</p>{% endif %}
+    <button class="btn btn-danger" type="submit">確定刪除</button>
+    <a class="btn btn-outline-secondary ms-2" href="{{ url_for('assignments.detail', course_id=course['id'], assignment_id=assignment['id']) }}">取消</a>
+  </form>
+{% endblock %}
