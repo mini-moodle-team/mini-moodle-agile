@@ -1,0 +1,94 @@
+# US-05 與 US-07 的 test-first RED 紀錄
+
+## 起點與來源
+
+- 日期：2026-12-17
+- 分支：`feature/user-sign-up-page`
+- 基底：`dddb884cf93edd3e644ec249735f6e4b634904a8`
+- 功能規格：本次對話中使用者提供的 US-05 註冊 11 項及 US-07 課程成員 10 項驗收條件。US 編號沿用對話名稱，不自行指定 Jira 編號
+- 流程依據：`Final_Project_2026.pdf` 第 3、4、7、8 頁
+- 作者：Codex（GPT-6），屬 AI 撰寫測試
+- 狀態：RED 測試草稿，尚待人類審閱，尚未進入本輪實作
+
+原本功能已在其他分支完成過。本次從使用者指定回復的雛型建立新紀錄，不能回填成原始開發的 test-first 歷史。
+
+## 驗收條件對照
+
+### US-05 使用者註冊
+
+對應檔案：`tests/agent/test_registration.py`
+
+| AC | 驗收內容 | 測試方法 |
+| --- | --- | --- |
+| 1 | 首頁及登入頁提供註冊入口 | `test_ac01_home_and_login_have_registration_entry` |
+| 2 | 使用者名稱、密碼、確認密碼及身分欄位 | `test_ac02_ac03_form_has_fields_csrf_and_only_two_roles` |
+| 3 | 表單僅提供學生與教師 | `test_ac02_ac03_form_has_fields_csrf_and_only_two_roles` |
+| 4 | 缺漏、空字串及純空白不得註冊，顯示錯誤 | `test_ac04_missing_empty_and_whitespace_fields_are_rejected` |
+| 5 | 重複名稱不得註冊且不覆寫原帳號 | `test_ac05_duplicate_username_is_rejected_without_overwriting_user` |
+| 6 | 密碼與確認密碼一致 | `test_ac06_confirmation_must_match` |
+| 7 | 6–20 位且至少含一個英文字母及數字 | `test_ac07_invalid_passwords_are_rejected_on_backend`、`test_ac07_password_boundaries_are_accepted` |
+| 8 | 建立對應學生或教師帳號並顯示成功訊息 | `test_ac08_ac09_both_roles_can_register_and_login` |
+| 9 | 新帳號可登入並取得對應角色權限 | `test_ac08_ac09_both_roles_can_register_and_login` |
+| 10 | 後端拒絕竄改的角色，包含 `admin` 與 `teacher ` | `test_ac10_tampered_roles_are_rejected_on_backend` |
+| 11 | 以可驗證且具 salt 的密碼雜湊儲存 | `test_ac11_passwords_are_salted_hashes_and_support_login_verification` |
+| 額外安全條件 | 註冊表單包含 CSRF token，缺少或無效 token 不得建立帳號 | `test_ac02_ac03_form_has_fields_csrf_and_only_two_roles`、`test_security_missing_or_invalid_csrf_is_rejected` |
+
+### US-07 課程成員
+
+對應檔案：`tests/agent/test_course_members.py`
+
+| AC | 驗收內容 | 測試方法 |
+| --- | --- | --- |
+| 1 | 每門課提供成員入口及頁面 | `test_ac01_ac03_ac04_each_course_lists_its_creator_as_teacher` |
+| 2 | 教師與已加入學生可查看 | `test_ac02_ac05_student_appears_immediately_after_join` |
+| 3 | 顯示使用者名稱及教師／學生身分 | `test_ac01_ac03_ac04_each_course_lists_its_creator_as_teacher`、`test_ac02_ac05_student_appears_immediately_after_join` |
+| 4 | 建課教師自動列為教師成員 | `test_ac01_ac03_ac04_each_course_lists_its_creator_as_teacher` |
+| 5 | 有效課碼加入後出現在名單 | `test_ac02_ac05_student_appears_immediately_after_join` |
+| 6 | 教師看到所有已加入學生 | `test_ac06_ac07_teacher_and_students_see_all_course_members` |
+| 7 | 學生看到教師及其他已加入學生 | `test_ac06_ac07_teacher_and_students_see_all_course_members` |
+| 8 | 未加入學生不得查看 | `test_ac08_ac10_outsiders_and_other_teachers_are_denied` |
+| 9 | 不混入其他課程成員 | `test_ac09_other_course_members_do_not_leak` |
+| 10 | 未負責課程的教師不得查看 | `test_ac08_ac10_outsiders_and_other_teachers_are_denied` |
+| 額外邊界 | 未登入、不存在課程、錯誤課碼、重複加入 | `test_security_login_required_and_nonexistent_course`、`test_invalid_code_and_repeat_join_do_not_add_extra_members` |
+
+使用隔離 SQLite 與真實 Flask HTTP 請求驗證，沒有預設已存在的註冊服務。成員測試透過既有建課及課碼加入流程準備資料，和註冊 story 相互獨立。名單不要求特定排序。
+
+## 執行指令
+
+```powershell
+python -m unittest tests.test_app -v
+python -m unittest tests.agent.test_registration -v
+python -m unittest tests.agent.test_course_members -v
+python -m unittest discover -s tests -v
+```
+
+## RED 結果
+
+實際輸出保留於 `baseline.txt`、`registration_red.txt`、`course_members_red.txt`、`all_red.txt`。執行時間、結束碼、來源與測試雜湊放在 `evidence.json`。
+
+| 範圍 | 測試方法數 | 通過 | 失敗 | 執行錯誤 | 結束碼 |
+| --- | --- | --- | --- | --- | --- |
+| 原有基線 | 6 | 6 | 0 | 0 | 0 |
+| US-05 註冊 | 11 | 2 | 9 | 0 | 1 |
+| US-07 成員 | 7 | 2 | 5 | 0 | 1 |
+| 全部 | 24 | 10 | 14 | 0 | 1 |
+
+原始 unittest 輸出計入各個 `subTest`，註冊有 33 個失敗結果、成員有 11 個，合計 44 個。上表則以測試方法計數。`draft1/` 保存草稿初版輸出及成員測試快照，修訂理由為移除未要求的名單排序限制。
+
+目前註冊雛型尚未接受有效 CSRF 的 POST，回應 405，表單也缺少 CSRF 隱藏欄位。成員雛型仍顯示空表格，因此成員內容斷言失敗。既有登入、課程權限及 CSRF 邊界已有部分測試通過，不要求所有新增測試都必須失敗。
+
+## 人工審閱與後續證據
+
+| 項目 | 狀態 |
+| --- | --- |
+| 審閱人 | 尚未提供 |
+| 測試是否符合驗收條件 | 尚待人工審閱 |
+| 接受／拒絕及原因 | 尚未提供 |
+| RED 提交 | 本輪測試專用提交 `test: record AI-authored RED acceptance tests`，尚未有本輪實作提交 |
+| GREEN 提交與輸出 | 尚未進行 |
+| 核心模組 coverage 與 mutation score | 尚未量測 |
+| PR、review 與 PO 接受 | 尚未進行本輪流程 |
+
+人類審閱通過後，以 `evidence.json` 的 `test_sha256_lf` 核對測試內容。實作只修改功能程式，不透過改測試取得通過。如規格需要調整，另留審閱與版本紀錄。
+
+本輪提示與回覆摘要存於 `conversation.md`。它是摘要，提交 agent PR 時仍需附完整對話逐字紀錄，不能以摘要取代作業要求的附錄。
