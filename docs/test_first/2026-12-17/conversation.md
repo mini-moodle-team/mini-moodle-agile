@@ -25,7 +25,7 @@
 
 ## 完整對話附錄
 
-本檔保存本輪要求及處理摘要。提交本輪 agent PR 前需從實際聊天匯出完整 prompts 與 agent transcript，連同 PR 與 reviewer 紀錄放入附錄。
+完整對話逐字稿尚未附上，本檔目前只有原始要求與處理摘要。仍需從實際聊天匯出完整 prompts 與 agent transcript，連同 PR 與 reviewer 紀錄放入附錄。
 
 ## Human Review 與 GREEN 續作
 

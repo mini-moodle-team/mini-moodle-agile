@@ -1,0 +1,26 @@
+{
+  "branch": "test-first",
+  "validated_commit": "68cec422a87250944df0a3ca73552a321ddbcd03",
+  "main_baseline_commit": "b13fbe1c36d6543fe2e8b49b18ea42a2439bf7aa",
+  "test_methods_from_main": 49,
+  "agent_acceptance_test_methods": 18,
+  "total_test_methods": 67,
+  "command": "python -m unittest discover -s tests -v",
+  "validation": {
+    "main_existing_tests": {
+      "exit_code": 0,
+      "tests_run": 49,
+      "elapsed_seconds": 34.552
+    },
+    "all_tests": {
+      "exit_code": 0,
+      "tests_run": 67,
+      "elapsed_seconds": 43.532
+    }
+  },
+  "application_tree_matches_main": true,
+  "application_tree": "4a06db5f10af00c24f617a29af451bc67a5eca95",
+  "main_application_tree": "4a06db5f10af00c24f617a29af451bc67a5eca95",
+  "scope": "main synced into test-first; not merged into main",
+  "output": "main_sync_tests.txt"
+}

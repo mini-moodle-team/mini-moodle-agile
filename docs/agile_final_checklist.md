@@ -1,6 +1,6 @@
 # Agile 組期末工作清單
 
-來源：`Final_Project_2026.pdf` 第 3、4、7、8、9 頁。以下將作業要求轉成待辦，依目前 `feature/user-sign-up-page` 的雛型安排後續步驟。
+來源：`Final_Project_2026.pdf` 第 3、4、7、8、9 頁。以下將作業要求轉成待辦，交付分支為 `test-first`，RED 起點為 `feature/user-sign-up-page` 的雛型。
 
 ## 接下來的工作
 
@@ -29,6 +29,7 @@ Waterfall 組的 SDS、STS 與 SRS 追溯屬同一份作業的另一部分，由
 - RED 證據、驗收條件對照與審閱欄位放在 `docs/test_first/2026-12-17/`
 - 姜冠慈於 2026-12-17 條件式接受測試，條件為移除未指定的名單排序限制，已核對符合
 - 人工審閱後完成兩個 story 的 GREEN，24 項測試通過，所有已審閱測試保持不變。mutation、重構、本輪 PR、功能 diff 審閱與 PO 驗收仍待後續執行
+- 對齊核准實作版本後共 26 項通過，再同步 main 至 `test-first` 並解決衝突後共 67 項通過，分支已推送，尚未合併進 main
 
 ## 建議實作次序
 
