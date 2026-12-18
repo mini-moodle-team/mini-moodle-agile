@@ -135,4 +135,4 @@ RED 執行時，註冊雛型尚未接受有效 CSRF 的 POST，回應 405，表�
 
 輸出保留於 `main_sync_tests.txt`，版本與程式樹比對結果保留於 `main_sync_verification.json`。RED 時期的 `evidence.json` 與草稿快照保留當時分支名稱，不改寫歷史紀錄。
 
-本輪提示與回覆摘要存於 `conversation.md`。它是摘要，提交 agent PR 時仍需附完整對話逐字紀錄，不能以摘要取代作業要求的附錄。
+本輪提示與回覆摘要存於 `conversation.md`，實際公開對話附於 `transcript_2026-12-17_2026-12-18.md`，訊息與來源資料另存同名 JSON。逐字稿保留使用者訊息、Codex 進度及結果回覆與 story 截圖，先前要求不記錄的回合以省略標記呈現，不將摘要或有省略的對話稱為未刪節完整紀錄。
