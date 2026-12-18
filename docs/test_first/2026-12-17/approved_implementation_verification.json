@@ -1,0 +1,19 @@
+{
+  "approved_registration_commit": "7051f71ac1e926ed81623d3bea3f711df15e73e6",
+  "approved_course_members_commit": "b870e28d3baeda54764b981b9b82c44f8474d469",
+  "approved_application_tree": "4675794accd1e602ac082afcb8a60cb346703378",
+  "entire_application_matches_approved_source": true,
+  "existing_integration_tests_source": "7051f71ac1e926ed81623d3bea3f711df15e73e6:tests/test_app.py",
+  "reviewed_agent_tests_unchanged": true,
+  "test_sha256_lf": {
+    "tests/agent/__init__.py": "56a821518751eaf1d307c09e3830db6768a5a91d018a456d17b2d3f6c1d1ed6f",
+    "tests/agent/support.py": "52dfc8013c3dafa46cc69ba193fffe598f8e14ba1742e8292015b2f43dba1090",
+    "tests/agent/test_course_members.py": "5e4deff89ae3194aab861bfc884ce92fe22ae73aadc293eb4464190b4fbb455c",
+    "tests/agent/test_registration.py": "e2e986053f0ed02e6234c453fb0c05d2e78e159a5a097e33142d3bc92dc01547"
+  },
+  "command": "python -m unittest discover -s tests -v",
+  "started_at_taipei": "2026-12-17T16:02:50.679152+08:00",
+  "elapsed_seconds": 9.46,
+  "exit_code": 0,
+  "tests_run": 26
+}

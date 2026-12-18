@@ -1,0 +1,74 @@
+{
+  "baseline_commit": "dddb884cf93edd3e644ec249735f6e4b634904a8",
+  "branch": "feature/user-sign-up-page",
+  "source_app_tree": "3a6c538a33d9f5dd7e928af503559e6fc68192c3",
+  "baseline_started_at_taipei": "2026-12-17T15:07:38.336330+08:00",
+  "baseline_command": "python -m unittest discover -s tests -v",
+  "baseline_exit_code": 0,
+  "baseline_elapsed_seconds": 3.023,
+  "app_file_hashes": {
+    "app/__init__.py": "07b894167995e399bb763ab757eb1d286a8db89aa88821c5d403cbc686e9716a",
+    "app/models.py": "57dd5b5090a4a75df1cd816c1b9cca3eddca15c7c471c41478d7ba93535979fd",
+    "app/routes/__init__.py": "9d624ca5f279fca171e58fd9bac5b40bd56a0e3f98990c58e4f943c561b6a672",
+    "app/routes/announcements.py": "346707d11d39adda2e782b5a1be39c083f32f3f8c4aa84886fdd5d1ebe759609",
+    "app/routes/auth.py": "908ed4126f3eccaeba940c543a158de34d53ab70e5979a54e7f8ff1f7444001b",
+    "app/routes/courses.py": "71edf954b9354480e44c38983f06752bec5c312dfb9d176bb8fbcfd08d5282b5",
+    "app/routes/messages.py": "6d3aead5cd198adcda68cef111dfab43f20231028600b24af2e3d2b466a0c1b7",
+    "app/static/css/style.css": "4d99f856e6468babe148318d4c18ac64748339ec7c76f3f1b80c1a994e71c960",
+    "app/templates/announcement_edit.html": "32df5bc3913b7c5bfc16393716fa36ae5df565c686e182abc9437cee4d6693b3",
+    "app/templates/base.html": "6cf50e416a8fae22378fa4e31b7094b31737bb36b68d228da483cf35f07a5ec0",
+    "app/templates/course_detail.html": "d4a353e0f465b835657c85b4807d9641a05859d5b3ae9880b618ddc6cdc108ce",
+    "app/templates/course_members.html": "9903df480cfbe7c2db0539b69516a0751b4da88bc8860bce9ea3d96c7ffa86fd",
+    "app/templates/course_new.html": "33fbef56fa36733a292e04df851fe6058e8e48a78b69d60871080c5b47b4df4f",
+    "app/templates/dashboard.html": "861e2bbe9543c94ed688afc2d1d8059c0422615c2ad17a36441c2ccaacc417af",
+    "app/templates/login.html": "4ca2d58155b228867479a9a5dd4b56d4a871e2f128aa0245f66fbcae1d2dd417",
+    "app/templates/register.html": "e0571deffba0faeed7f38fadbb71faf525f792cf32c9d81a4e3ba52feb7cf793"
+  },
+  "red_runs": {
+    "registration": {
+      "command": "python -m unittest tests.agent.test_registration -v",
+      "started_at_taipei": "2026-12-17T15:12:34.831806+08:00",
+      "exit_code": 1,
+      "elapsed_seconds": 0.631,
+      "tests_run": 11,
+      "failed_test_methods": 9,
+      "failed_outcomes_including_subtests": 33,
+      "errors": 0,
+      "passed_test_methods": 2
+    },
+    "course_members": {
+      "command": "python -m unittest tests.agent.test_course_members -v",
+      "started_at_taipei": "2026-12-17T15:12:35.463142+08:00",
+      "exit_code": 1,
+      "elapsed_seconds": 6.23,
+      "tests_run": 7,
+      "failed_test_methods": 5,
+      "failed_outcomes_including_subtests": 11,
+      "errors": 0,
+      "passed_test_methods": 2
+    },
+    "all": {
+      "command": "python -m unittest discover -s tests -v",
+      "started_at_taipei": "2026-12-17T15:12:41.692942+08:00",
+      "exit_code": 1,
+      "elapsed_seconds": 12.194,
+      "tests_run": 24,
+      "failed_test_methods": 14,
+      "failed_outcomes_including_subtests": 44,
+      "errors": 0,
+      "passed_test_methods": 10
+    }
+  },
+  "application_unchanged": true,
+  "test_author": "Codex (GPT-6), AI-authored",
+  "human_review_status": "pending",
+  "phase": "RED, before reimplementation on restored prototype; not original development history",
+  "test_sha256_lf": {
+    "tests/agent/__init__.py": "56a821518751eaf1d307c09e3830db6768a5a91d018a456d17b2d3f6c1d1ed6f",
+    "tests/agent/support.py": "52dfc8013c3dafa46cc69ba193fffe598f8e14ba1742e8292015b2f43dba1090",
+    "tests/agent/test_course_members.py": "5e4deff89ae3194aab861bfc884ce92fe22ae73aadc293eb4464190b4fbb455c",
+    "tests/agent/test_registration.py": "e2e986053f0ed02e6234c453fb0c05d2e78e159a5a097e33142d3bc92dc01547"
+  },
+  "draft_revision": "Remove unrequested roster order requirement before human review; no implementation changes",
+  "source_pdf_sha256": "b6a0f6a179494fbbbfc5f4e26e1f520cb6d6ad6f831e5b9c1c8f6f21b11664ef"
+}

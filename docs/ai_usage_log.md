@@ -58,9 +58,22 @@
 | 2026-12-15 | Claude Code（Claude Opus 5.5） | 「我們再新增一個功能如何，幫我寫jira像之前給你的那樣（user story）」 | 依 `docs/yc_note_todo.md` 的待辦建議「教師修改與刪除作業」，撰寫 user story 與 10 項驗收條件，並提出三項待決事項：已有學生繳交時仍可刪除、截止時間未變更時不檢查是否已過、需等批改 PR 合併後再開發 | 使用者回覆「可以沒問題」，接受 story 與三項處理方式 | 未執行測試，耗時尚未人工計量 |
 | 2026-12-15 | Claude Code（Claude Opus 5.5） | 「可以沒問題 開一個branch」，從合併批改功能後的 main（c6fd106）開 `feature/assignment-edit-delete` 並實作 | 新增修改作業頁與刪除確認頁，刪除時一併移除該作業的繳交紀錄、成績及上傳檔案，延長截止時間後重新開放繳交。新增 `tests/test_assignment_management.py` 共 10 項測試，更新 `README.md`、`requirements.md` 與 `user_stories.md` | 使用者要求開分支，commit 與合併由使用者執行，本次產出尚待人工審閱 | 49 項測試通過，另將 8 處權限、截止時間與刪除範圍檢查刻意改壞，測試皆能抓到，並以瀏覽器截圖檢查桌面與手機畫面，耗時尚未人工計量 |
 
+## 2026-12-17 期末 Agile 與 test-first
+
+| 日期 | 工具 | 要求與用途 | AI 產出 | 人工接受 / 拒絕 | 驗證與時間 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-17 | Codex（GPT-6），PDF 技能 | 「列出我接下來該做的agile組的要求 然後依據寫出test first 紀錄ai log」，參考 Final_Project_2026.pdf | 閱讀 9 頁並檢視第 3、4、7、8、9 頁圖像，整理 docs/agile_final_checklist.md。依先前 US-05 的 11 項及 US-07 的 10 項驗收條件，新增 tests/agent/ 的 18 個 AI 測試方法，保留基線、RED 完整輸出、驗收對照、來源與測試雜湊及提示摘要於 docs/test_first/2026-12-17/。未修改 app 功能程式，尚未進行 GREEN、mutation 或重構 | 使用者已授權整理與撰寫測試，測試與文件尚待人工審閱，未記為已接受。本輪是已完成過功能後回復雛型再做的 RED 演練，不回填成原始開發的 test-first。人工與 AI 測試分檔，AI 起草即使經人工修改仍屬 AI 測試 | dddb884 基線 6 項通過。新增後共 24 個測試方法，10 個通過、14 個失敗，無執行錯誤，失敗含 subTest 共 44 個結果，結束碼 1。失敗原因為註冊 POST 405、表單缺 CSRF 與成員名單為空。草稿移除未要求的名單排序限制後重新留存 RED，初版另存 draft1。應用程式雜湊前後一致，實際執行秒數見 evidence.json，尚未量測人工節省或增加的時間 |
+| 2026-12-17 | Codex（GPT-6） | 使用者提供姜冠慈於 12/17 的 Human Review，最終結果為部分接受 Conditional Approval，理由為移除未指定的名單排序限制，接受測試並進入 GREEN | 保留審閱原文於 docs/test_first/2026-12-17/human_review.md，核對成員測試已使用不限制排序的 assertCountEqual，測試雜湊與 RED 提交 e6aa4f3 一致，開始功能實作前保存具名審閱紀錄 | 姜冠慈條件式接受本輪測試，條件已核對符合，並非已接受後續功能 diff。審閱的 US-01／US-02 依名稱對應原 RED 文件的註冊 US-05／成員 US-07，保留原文，不自行指定 Jira 編號 | 已核對 tests/agent/ 全部檔案的 SHA-256 與原紀錄一致，本次未修改測試，尚未進行本輪 GREEN 驗證 |
+| 2026-12-17 | Codex（GPT-6） | 依姜冠慈條件式接受的測試進入註冊 story 的 GREEN 實作 | 啟用註冊 POST 與表單提交、CSRF 隱藏欄位，後端驗證必填欄位、身分、密碼一致性及 6–20 位英數規則，處理重複名稱，沿用 create_user 的密碼雜湊，成功後導向登入頁。保存 registration_green.txt、baseline_after_registration.txt 及 green_evidence.json | 已接受的是測試及進入實作的條件，本次功能 diff 尚待人工審閱 | 原封不動的 11 項註冊測試及原有 6 項測試全部通過，測試 SHA-256 與 RED 一致，成員功能尚待本輪實作 |
+| 2026-12-17 | Codex（GPT-6） | 依同一份條件式接受的課程成員測試完成 GREEN | 新增依課程查詢建課教師及已加入學生的函式，串接成員頁面，沿用 accessible_course 的教師與加入學生存取限制，查詢以課程 ID 隔離名單。保存 course_members_green.txt、all_green.txt 與 green_evidence.json，更新 README、需求及 story 文件的現況 | 姜冠慈已條件式接受測試並授權進入 GREEN，條件已核對符合。本次功能 diff 及最終 story 驗收仍待人工與 PO 審閱 | 註冊 11 項、成員 7 項、原有 6 項合計 24 項全部通過，沒有修改任何已審閱測試或既有測試。完整命令、輸出、實際執行秒數與測試雜湊均已保存，尚未量測人工節省或增加的時間。test-first 已推送，將 main 同步到測試分支後共 67 項測試通過，尚未合併進 main |
+| 2026-12-17 | Codex（GPT-6） | 核對重做的實作與已核准分支內容，保存提交 182c33d | 將整個 app/ 及既有 tests/test_app.py 原樣取自核准提交 7051f71，保留已審閱的 tests/agent/，保存 approved_implementation_tests.txt 與 approved_implementation_verification.json | 使用者要求實作與已核准版本完全相同，程式樹已核對一致，未另記本次程式的人工接受結果 | 18 項已審閱驗收測試與核准版 8 項既有整合測試共 26 項通過，測試雜湊未變，後續已推送至 test-first |
+| 2026-12-17 | Codex（GPT-6） | 處理 test-first 與 main 的衝突，保留測試與既有紀錄，保存提交 68cec42 | main 的 b13fbe1 同步到 test-first，功能、設定、文件與既有測試採 main 原版，保留新增的 tests/agent/、RED／Human Review／GREEN 證據及歷史 AI log | 使用者要求 main 功能不變、紀錄完整保留且不得代為合併，未另記衝突修正的人工接受結果 | main 既有 49 項加上 18 項驗收測試，共 67 項通過，app/ 與 main 程式樹一致，已推送 test-first，未合併進 main。完整輸出與版本核對見 main_sync_tests.txt 及 main_sync_verification.json，位於 docs/test_first/2026-12-17/ |
+
 ## 一個 AI 可能出錯的實例
 
 若只讀 MM-2 的故事敘述，AI 會把「建立課程」錯誤解讀為「發布公告」。核對標題與驗收條件後，先標記原文矛盾；使用者授權後才修改 Jira 的故事敘述。這是需求來源本身的不一致；不能把使用者授權寫成整個團隊已正式接受。
+
+本輪另一個例子是 AI 初版課程成員測試加入原需求未指定的名單排序限制。草稿階段改用不限制排序的斷言，保留初版輸出，姜冠慈於 2026-12-17 人工審閱後以移除該限制為條件接受測試。GREEN 實作期間未再修改測試。
 
 ## 尚待補記
 

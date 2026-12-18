@@ -1,0 +1,11 @@
+test_announcement_edit_is_teacher_only (tests.test_app.AppStoryTests.test_announcement_edit_is_teacher_only) ... ok
+test_blank_inputs_and_other_teacher_cannot_edit (tests.test_app.AppStoryTests.test_blank_inputs_and_other_teacher_cannot_edit) ... ok
+test_course_enrollment_announcements_and_messages (tests.test_app.AppStoryTests.test_course_enrollment_announcements_and_messages) ... ok
+test_homepage_and_stylesheet (tests.test_app.AppStoryTests.test_homepage_and_stylesheet) ... ok
+test_login_roles_and_invalid_credentials (tests.test_app.AppStoryTests.test_login_roles_and_invalid_credentials) ... ok
+test_sqlite_utc_timestamp_displays_as_taiwan_time (tests.test_app.AppStoryTests.test_sqlite_utc_timestamp_displays_as_taiwan_time) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.626s
+
+OK

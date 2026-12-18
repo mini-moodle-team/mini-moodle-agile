@@ -1,0 +1,29 @@
+test_ac01_ac03_ac04_each_course_lists_its_creator_as_teacher (agent.test_course_members.CourseMemberAcceptanceTests.test_ac01_ac03_ac04_each_course_lists_its_creator_as_teacher) ... ok
+test_ac02_ac05_student_appears_immediately_after_join (agent.test_course_members.CourseMemberAcceptanceTests.test_ac02_ac05_student_appears_immediately_after_join) ... ok
+test_ac06_ac07_teacher_and_students_see_all_course_members (agent.test_course_members.CourseMemberAcceptanceTests.test_ac06_ac07_teacher_and_students_see_all_course_members) ... ok
+test_ac08_ac10_outsiders_and_other_teachers_are_denied (agent.test_course_members.CourseMemberAcceptanceTests.test_ac08_ac10_outsiders_and_other_teachers_are_denied) ... ok
+test_ac09_other_course_members_do_not_leak (agent.test_course_members.CourseMemberAcceptanceTests.test_ac09_other_course_members_do_not_leak) ... ok
+test_invalid_code_and_repeat_join_do_not_add_extra_members (agent.test_course_members.CourseMemberAcceptanceTests.test_invalid_code_and_repeat_join_do_not_add_extra_members) ... ok
+test_security_login_required_and_nonexistent_course (agent.test_course_members.CourseMemberAcceptanceTests.test_security_login_required_and_nonexistent_course) ... ok
+test_ac01_home_and_login_have_registration_entry (agent.test_registration.RegistrationAcceptanceTests.test_ac01_home_and_login_have_registration_entry) ... ok
+test_ac02_ac03_form_has_fields_csrf_and_only_two_roles (agent.test_registration.RegistrationAcceptanceTests.test_ac02_ac03_form_has_fields_csrf_and_only_two_roles) ... ok
+test_ac04_missing_empty_and_whitespace_fields_are_rejected (agent.test_registration.RegistrationAcceptanceTests.test_ac04_missing_empty_and_whitespace_fields_are_rejected) ... ok
+test_ac05_duplicate_username_is_rejected_without_overwriting_user (agent.test_registration.RegistrationAcceptanceTests.test_ac05_duplicate_username_is_rejected_without_overwriting_user) ... ok
+test_ac06_confirmation_must_match (agent.test_registration.RegistrationAcceptanceTests.test_ac06_confirmation_must_match) ... ok
+test_ac07_invalid_passwords_are_rejected_on_backend (agent.test_registration.RegistrationAcceptanceTests.test_ac07_invalid_passwords_are_rejected_on_backend) ... ok
+test_ac07_password_boundaries_are_accepted (agent.test_registration.RegistrationAcceptanceTests.test_ac07_password_boundaries_are_accepted) ... ok
+test_ac08_ac09_both_roles_can_register_and_login (agent.test_registration.RegistrationAcceptanceTests.test_ac08_ac09_both_roles_can_register_and_login) ... ok
+test_ac10_tampered_roles_are_rejected_on_backend (agent.test_registration.RegistrationAcceptanceTests.test_ac10_tampered_roles_are_rejected_on_backend) ... ok
+test_ac11_passwords_are_salted_hashes_and_support_login_verification (agent.test_registration.RegistrationAcceptanceTests.test_ac11_passwords_are_salted_hashes_and_support_login_verification) ... ok
+test_security_missing_or_invalid_csrf_is_rejected (agent.test_registration.RegistrationAcceptanceTests.test_security_missing_or_invalid_csrf_is_rejected) ... ok
+test_announcement_edit_is_teacher_only (test_app.AppStoryTests.test_announcement_edit_is_teacher_only) ... ok
+test_blank_inputs_and_other_teacher_cannot_edit (test_app.AppStoryTests.test_blank_inputs_and_other_teacher_cannot_edit) ... ok
+test_course_enrollment_announcements_and_messages (test_app.AppStoryTests.test_course_enrollment_announcements_and_messages) ... ok
+test_homepage_and_stylesheet (test_app.AppStoryTests.test_homepage_and_stylesheet) ... ok
+test_login_roles_and_invalid_credentials (test_app.AppStoryTests.test_login_roles_and_invalid_credentials) ... ok
+test_sqlite_utc_timestamp_displays_as_taiwan_time (test_app.AppStoryTests.test_sqlite_utc_timestamp_displays_as_taiwan_time) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 11.646s
+
+OK
