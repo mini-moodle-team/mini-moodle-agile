@@ -2,8 +2,9 @@
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
-from app.models import accessible_course, get_db
+from app.models import get_db
 from app.routes.auth import teacher_required
+from app.routes.course_access import require_accessible_course
 
 bp = Blueprint("announcements", __name__)
 
@@ -11,8 +12,7 @@ bp = Blueprint("announcements", __name__)
 @bp.post("/courses/<int:course_id>/announcements")
 @teacher_required
 def create(course_id):
-    if accessible_course(course_id, g.user) is None:
-        abort(404)
+    require_accessible_course(course_id)
     title = request.form.get("title", "").strip()
     body = request.form.get("body", "").strip()
     if not title or not body:
@@ -29,9 +29,7 @@ def create(course_id):
 @bp.route("/courses/<int:course_id>/announcements/<int:announcement_id>/edit", methods=["GET", "POST"])
 @teacher_required
 def edit(course_id, announcement_id):
-    course = accessible_course(course_id, g.user)
-    if course is None:
-        abort(404)
+    course = require_accessible_course(course_id)
     db = get_db()
     announcement = db.execute(
         "SELECT * FROM announcements WHERE id = ? AND course_id = ? AND teacher_id = ?",
