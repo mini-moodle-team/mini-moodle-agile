@@ -6,11 +6,12 @@ from flask import (
 )
 
 from app.models import (
-    accessible_course, assignment_submissions, course_assignment, create_assignment,
+    assignment_submissions, course_assignment, create_assignment,
     delete_assignment, due_input_value, get_db, grade_submission, own_submission, past_due,
     submit_assignment, update_assignment,
 )
 from app.routes.auth import login_required, teacher_required
+from app.routes.course_access import require_accessible_course
 
 bp = Blueprint("assignments", __name__)
 
@@ -18,8 +19,7 @@ bp = Blueprint("assignments", __name__)
 @bp.post("/courses/<int:course_id>/assignments")
 @teacher_required
 def create(course_id):
-    if accessible_course(course_id, g.user) is None:
-        abort(404)
+    require_accessible_course(course_id)
     try:
         create_assignment(
             course_id,
@@ -33,8 +33,8 @@ def create(course_id):
 
 
 def member_assignment(course_id, assignment_id):
-    course = accessible_course(course_id, g.user)
-    assignment = course_assignment(course_id, assignment_id) if course else None
+    course = require_accessible_course(course_id)
+    assignment = course_assignment(course_id, assignment_id)
     if assignment is None:
         abort(404)
     return course, assignment

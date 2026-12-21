@@ -1,14 +1,14 @@
 """Small SQLite data layer for the agreed Jira stories."""
 
-import os
 import secrets
 import sqlite3
 import string
-import uuid
 from datetime import datetime, timedelta, timezone
 
 from flask import current_app, g
 from werkzeug.security import generate_password_hash
+
+from app import storage
 
 TAIPEI = timezone(timedelta(hours=8))
 
@@ -198,10 +198,7 @@ def delete_assignment(assignment):
     db.execute("DELETE FROM assignments WHERE id = ?", (assignment["id"],))
     db.commit()
     for stored_name in stored_names:
-        try:
-            os.remove(os.path.join(current_app.config["UPLOAD_FOLDER"], stored_name))
-        except FileNotFoundError:
-            pass
+        storage.remove_upload(current_app.config["UPLOAD_FOLDER"], stored_name)
 
 
 def course_assignment(course_id, assignment_id):
@@ -262,29 +259,17 @@ def grade_submission(submission_id, stored_name, score_input, feedback):
 
 
 def upload_limit_message():
-    return f"檔案超過 {current_app.config['MAX_UPLOAD_BYTES'] // 1024 ** 2} MB"
+    return storage.upload_limit_message(current_app.config["MAX_UPLOAD_BYTES"])
 
 
 def submit_assignment(assignment, student_id, upload, now=None):
     """Validate before writing anything; a resubmission replaces the student's only record."""
     if past_due(assignment, now):
         raise ValueError("已截止")
-    original_name = (upload.filename or "").replace("\\", "/").rsplit("/", 1)[-1].strip() if upload else ""
-    if not original_name:
-        raise ValueError("請選擇要繳交的檔案")
-    extension = original_name.rsplit(".", 1)[-1].lower() if "." in original_name else ""
-    allowed = current_app.config["ALLOWED_EXTENSIONS"]
-    if extension not in allowed:
-        raise ValueError("只接受 " + "、".join(allowed) + " 檔案")
-    upload.stream.seek(0, os.SEEK_END)
-    size = upload.stream.tell()
-    upload.stream.seek(0)
-    if size > current_app.config["MAX_UPLOAD_BYTES"]:
-        raise ValueError(upload_limit_message())
-
     folder = current_app.config["UPLOAD_FOLDER"]
-    stored_name = f"{uuid.uuid4().hex}.{extension}"
-    upload.save(os.path.join(folder, stored_name))
+    original_name, stored_name = storage.save_upload(
+        upload, folder, current_app.config["ALLOWED_EXTENSIONS"], current_app.config["MAX_UPLOAD_BYTES"]
+    )
     previous = own_submission(assignment["id"], student_id)
     db = get_db()
     try:
@@ -297,13 +282,10 @@ def submit_assignment(assignment, student_id, upload, now=None):
         )
         db.commit()
     except Exception:
-        os.remove(os.path.join(folder, stored_name))
+        storage.remove_upload(folder, stored_name, missing_ok=False)
         raise
     if previous is not None:
-        try:
-            os.remove(os.path.join(folder, previous["stored_name"]))
-        except FileNotFoundError:
-            pass
+        storage.remove_upload(folder, previous["stored_name"])
 
 
 def visible_courses(user):
