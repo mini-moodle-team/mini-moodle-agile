@@ -83,6 +83,18 @@
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-20 | Claude Code（Claude Opus 5.5） | 「我們來嚴肅施做與規劃CI」，從合併 test-first 後的 main（797f562）開 `feature/ci-tests`，重構 PR #14 合併後改以 824a5fb 為基底 | 新增 `.github/workflows/tests.yml`，開啟或更新 PR 及推送到 main 時，以 Python 3.9 與 3.14 執行全部測試。`ubuntu-latest` 沒有提供 Python 3.9，因此固定使用 `ubuntu-24.04`。更新 `README.md` 的專案結構 | 使用者同意加入 CI，commit 與合併由使用者執行，本次產出尚待人工審閱 | actionlint 檢查無錯誤。在 Linux 以相同指令模擬，兩個 Python 版本在 797f562 各 67 項、在 824a5fb 各 74 項測試通過，刻意移除刪除作業的教師權限檢查後測試失敗並回傳結束碼 1。尚未在 GitHub 上執行，耗時尚未人工計量 |
 
+## 2026-12-21 對話紀錄
+
+| 日期 | 工具 | 要求與用途 | AI 產出 | 人工接受 / 拒絕 | 驗證與時間 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-21 | Claude Code（Claude Opus 5.5） | 「我寫了你幫我看」，審閱組員手寫的 `tests/human/test_odd_input.py` | 指出無法執行的原因：`is_valid_password` 匯入路徑錯誤、以 pytest 撰寫但專案與 CI 使用 unittest 且沒有對應 fixture、POST 未帶 CSRF token、72 bytes 測試中的比對密碼與原密碼完全相同。另提出 ZWJ 測試的註解與斷言方向不一致，以及人工與 AI 測試要比較註冊或作業功能的兩種做法 | 使用者要求 AI 修正上述錯誤，ZWJ 測試維持原樣 | 以 unittest 及 pytest 實際執行，該檔皆在匯入時失敗，耗時尚未人工計量 |
+
+## 2026-12-22 對話紀錄
+
+| 日期 | 工具 | 要求與用途 | AI 產出 | 人工接受 / 拒絕 | 驗證與時間 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-22 | Claude Code（Claude Opus 5.5） | 「幫我改」，修正組員手寫的 `tests/human/test_odd_input.py` 的錯誤，使其能以 unittest 及 CI 執行 | 修正錯誤：匯入路徑改為 `app.routes.auth`，pytest 寫法改為專案使用的 `unittest.TestCase` 與 subTest，補上暫存資料庫的 setUp 及 CSRF token，72 bytes 測試的比對密碼原本與原密碼相同，改為最後一個 emoji 不同，刪除未使用的匯入。未新增或刪除測試案例，輸入值與斷言維持人工原稿 | 測試由組員撰寫，使用者要求修正錯誤並保留原有測試案例，本次修正尚待人工審閱 | 該檔 8 項測試在 Python 3.14 與 3.9 通過，全部 82 項測試在 Python 3.14 通過，耗時尚未人工計量 |
+
 ## 一個 AI 可能出錯的實例
 
 若只讀 MM-2 的故事敘述，AI 會把「建立課程」錯誤解讀為「發布公告」。核對標題與驗收條件後，先標記原文矛盾；使用者授權後才修改 Jira 的故事敘述。這是需求來源本身的不一致；不能把使用者授權寫成整個團隊已正式接受。
