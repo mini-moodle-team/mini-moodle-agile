@@ -4,9 +4,8 @@ import sqlite3
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
-from app.models import course_members, create_course, get_db
+from app.models import accessible_course, course_members, create_course, get_db
 from app.routes.auth import login_required, teacher_required
-from app.routes.course_access import require_accessible_course
 
 bp = Blueprint("courses", __name__)
 
@@ -49,14 +48,18 @@ def join():
 @bp.get("/courses/<int:course_id>/members")
 @login_required
 def members(course_id):
-    course = require_accessible_course(course_id)
+    course = accessible_course(course_id, g.user)
+    if course is None:
+        abort(404)
     return render_template("course_members.html", course=course, members=course_members(course_id))
 
 
 @bp.get("/courses/<int:course_id>")
 @login_required
 def detail(course_id):
-    course = require_accessible_course(course_id)
+    course = accessible_course(course_id, g.user)
+    if course is None:
+        abort(404)
     db = get_db()
     announcements = db.execute(
         "SELECT a.*, u.username AS author FROM announcements a "

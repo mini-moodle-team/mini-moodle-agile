@@ -1,10 +1,9 @@
 """Messages for members of a course."""
 
-from flask import Blueprint, flash, g, redirect, request, url_for
+from flask import Blueprint, abort, flash, g, redirect, request, url_for
 
-from app.models import get_db
+from app.models import accessible_course, get_db
 from app.routes.auth import login_required
-from app.routes.course_access import require_accessible_course
 
 bp = Blueprint("messages", __name__)
 
@@ -12,7 +11,8 @@ bp = Blueprint("messages", __name__)
 @bp.post("/courses/<int:course_id>/messages")
 @login_required
 def create(course_id):
-    require_accessible_course(course_id)
+    if accessible_course(course_id, g.user) is None:
+        abort(404)
     body = request.form.get("body", "").strip()
     if not body:
         flash("留言不可空白", "danger")

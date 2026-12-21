@@ -30,12 +30,6 @@ def teacher_required(view):
         return view(**kwargs)
     return wrapped
 
-def is_valid_password(password):
-    return (
-        6 <= len(password) <= 20
-        and re.search(r"[A-Za-z]", password)
-        and re.search(r"[0-9]", password)
-    )
 
 @bp.route("/login", methods=["GET", "POST"])
 def login():
@@ -70,7 +64,11 @@ def register():
             error = "身分只能選擇學生或教師"
         elif password != confirmation:
             error = "密碼與確認密碼不一致"
-        elif not is_valid_password(password):
+        elif not (
+            6 <= len(password) <= 20
+            and re.search(r"[A-Za-z]", password)
+            and re.search(r"[0-9]", password)
+        ):
             error = "密碼須為 6–20 位，至少包含一個英文字母與一個數字"
         else:
             try:

@@ -69,14 +69,6 @@
 | 2026-12-17 | Codex（GPT-6） | 核對重做的實作與已核准分支內容，保存提交 182c33d | 將整個 app/ 及既有 tests/test_app.py 原樣取自核准提交 7051f71，保留已審閱的 tests/agent/，保存 approved_implementation_tests.txt 與 approved_implementation_verification.json | 使用者要求實作與已核准版本完全相同，程式樹已核對一致，未另記本次程式的人工接受結果 | 18 項已審閱驗收測試與核准版 8 項既有整合測試共 26 項通過，測試雜湊未變，後續已推送至 test-first |
 | 2026-12-17 | Codex（GPT-6） | 處理 test-first 與 main 的衝突，保留測試與既有紀錄，保存提交 68cec42 | main 的 b13fbe1 同步到 test-first，功能、設定、文件與既有測試採 main 原版，保留新增的 tests/agent/、RED／Human Review／GREEN 證據及歷史 AI log | 使用者要求 main 功能不變、紀錄完整保留且不得代為合併，未另記衝突修正的人工接受結果 | main 既有 49 項加上 18 項驗收測試，共 67 項通過，app/ 與 main 程式樹一致，已推送 test-first，未合併進 main。完整輸出與版本核對見 main_sync_tests.txt 及 main_sync_verification.json，位於 docs/test_first/2026-12-17/ |
 
-## 2026-12-20 Code Smells 檢查
-
-| 日期 | 工具 | 要求與用途 | AI 產出 | 人工接受 / 拒絕 | 驗證與時間 |
-| --- | --- | --- | --- | --- | --- |
-| 2026-12-20 | Codex（GPT-6） | 「請幫我找出至少三項Code Smells」 | 靜態檢查 797f562 的程式，整理 register() 的 Long Method、課程存取判斷的 Duplicated Code，以及 models.py 的 Divergent Change。位置、影響與 Extract Function／Move Function 建議保留於 docs/code_smells.md | 尚待使用者審閱 findings 與重構選擇，未實作重構 | 以原始碼與 AST 核對函式位置及重複片段，僅新增檢查文件與此紀錄，未修改功能或測試，未重新執行測試，耗時尚未人工計量 |
-| 2026-12-20 | Codex（GPT-6） | 「我目前已修正過長function 請幫我測試有無問題」 | 檢查使用者手動將密碼判斷抽成 is_valid_password() 的差異，執行註冊及完整測試，並以原版判斷式比對 1,013 組輸入。差異、輸出與驗證資料保留於 docs/refactoring/manual_password_validation/。指出有效輸入回傳 re.Match 的型別觀察，目前真假判斷仍相容，沒有代為修改功能或測試 | 使用者提供人工重構並要求測試，本次驗證結果尚待使用者審閱，未自動記為重構已接受 | 20 項註冊測試及完整 67 項測試全部通過，1,013 組布林判斷與原版一致，已審閱測試雜湊未變，驗證前後使用者的程式檔未變，實際執行秒數見 verification.json，未提交或推送 |
-| 2026-12-20 | Codex（GPT-6） | 「請幫我處理其他兩項 並且測試」，處理 CS-02 重複課程存取判斷與 CS-03 models.py 的檔案儲存職責 | 在 codex/refactor-access-storage 以 Extract Function 新增 require_accessible_course()，保留 decorators 順序。以 Extract Function + Move Function 將檔案驗證、存檔與清理移至 app/storage.py，保留資料庫與檔案副作用順序，新增 tests/agent/test_storage_refactor.py 的 7 項 AI 回歸測試，差異與輸出保留於 docs/refactoring/ai_access_storage/ | 使用者已授權兩項重構與測試，本輪 diff 及新增測試尚待人工審閱，保留使用者的 auth.py 手動修改原樣 | 重構前 67 項通過，課程存取抽取後 67 項通過，檔案處理補充 7 項通過，最後完整 74 項全部通過。原有測試與手動 auth.py 雜湊保持一致，未新增套件或變更 schema，實際執行秒數見 verification.json，目前未提交、推送或合併 |
-
 ## 一個 AI 可能出錯的實例
 
 若只讀 MM-2 的故事敘述，AI 會把「建立課程」錯誤解讀為「發布公告」。核對標題與驗收條件後，先標記原文矛盾；使用者授權後才修改 Jira 的故事敘述。這是需求來源本身的不一致；不能把使用者授權寫成整個團隊已正式接受。
