@@ -21,11 +21,16 @@ Bootstrap 樣式透過 CDN 載入，需要網路連線。本機 CSS 提供基本
 
 ```text
 Mini-moodle/
+├── .github/
+│   └── workflows/
+│       └── tests.yml        # GitHub Actions 自動測試
 ├── app/
 │   ├── __init__.py          # 應用程式工廠與首頁路由
 │   ├── models.py            # 資料模型與資料存取
+│   ├── storage.py           # 作業檔案驗證與存取
 │   ├── routes/
 │   │   ├── __init__.py      # 功能路由套件
+│   │   ├── course_access.py # 課程存取檢查
 │   │   ├── auth.py          # 註冊與登入功能
 │   │   ├── courses.py       # 課程功能
 │   │   ├── announcements.py # 公告功能
@@ -49,6 +54,7 @@ Mini-moodle/
 │           └── style.css    # 共用樣式
 ├── tests/
 │   ├── __init__.py
+│   ├── agent/               # 註冊與課程成員的 AI 驗收測試
 │   ├── test_app.py          # 功能測試
 │   ├── test_assignment_management.py # 作業修改與刪除測試
 │   ├── test_course_members.py # 課程成員測試

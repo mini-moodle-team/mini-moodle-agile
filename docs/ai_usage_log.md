@@ -77,6 +77,12 @@
 | 2026-12-20 | Codex（GPT-6） | 「我目前已修正過長function 請幫我測試有無問題」 | 檢查使用者手動將密碼判斷抽成 is_valid_password() 的差異，執行註冊及完整測試，並以原版判斷式比對 1,013 組輸入。差異、輸出與驗證資料保留於 docs/refactoring/manual_password_validation/。指出有效輸入回傳 re.Match 的型別觀察，目前真假判斷仍相容，沒有代為修改功能或測試 | 使用者提供人工重構並要求測試，本次驗證結果尚待使用者審閱，未自動記為重構已接受 | 20 項註冊測試及完整 67 項測試全部通過，1,013 組布林判斷與原版一致，已審閱測試雜湊未變，驗證前後使用者的程式檔未變，實際執行秒數見 verification.json，未提交或推送 |
 | 2026-12-20 | Codex（GPT-6） | 「請幫我處理其他兩項 並且測試」，處理 CS-02 重複課程存取判斷與 CS-03 models.py 的檔案儲存職責 | 在 codex/refactor-access-storage 以 Extract Function 新增 require_accessible_course()，保留 decorators 順序。以 Extract Function + Move Function 將檔案驗證、存檔與清理移至 app/storage.py，保留資料庫與檔案副作用順序，新增 tests/agent/test_storage_refactor.py 的 7 項 AI 回歸測試，差異與輸出保留於 docs/refactoring/ai_access_storage/ | 使用者已授權兩項重構與測試，本輪 diff 及新增測試尚待人工審閱，保留使用者的 auth.py 手動修改原樣 | 重構前 67 項通過，課程存取抽取後 67 項通過，檔案處理補充 7 項通過，最後完整 74 項全部通過。原有測試與手動 auth.py 雜湊保持一致，未新增套件或變更 schema，實際執行秒數見 verification.json，目前未提交、推送或合併 |
 
+## 2026-12-20 對話紀錄
+
+| 日期 | 工具 | 要求與用途 | AI 產出 | 人工接受 / 拒絕 | 驗證與時間 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | Claude Code（Claude Opus 5.5） | 「我們來嚴肅施做與規劃CI」，從合併 test-first 後的 main（797f562）開 `feature/ci-tests`，重構 PR #14 合併後改以 824a5fb 為基底 | 新增 `.github/workflows/tests.yml`，開啟或更新 PR 及推送到 main 時，以 Python 3.9 與 3.14 執行全部測試。`ubuntu-latest` 沒有提供 Python 3.9，因此固定使用 `ubuntu-24.04`。更新 `README.md` 的專案結構 | 使用者同意加入 CI，commit 與合併由使用者執行，本次產出尚待人工審閱 | actionlint 檢查無錯誤。在 Linux 以相同指令模擬，兩個 Python 版本在 797f562 各 67 項、在 824a5fb 各 74 項測試通過，刻意移除刪除作業的教師權限檢查後測試失敗並回傳結束碼 1。尚未在 GitHub 上執行，耗時尚未人工計量 |
+
 ## 一個 AI 可能出錯的實例
 
 若只讀 MM-2 的故事敘述，AI 會把「建立課程」錯誤解讀為「發布公告」。核對標題與驗收條件後，先標記原文矛盾；使用者授權後才修改 Jira 的故事敘述。這是需求來源本身的不一致；不能把使用者授權寫成整個團隊已正式接受。
