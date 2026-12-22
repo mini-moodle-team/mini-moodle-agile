@@ -25,3 +25,4 @@ instance/
 .env.*
 !.env.example
 .DS_Store
+yuchen_record_note_temp_ignore/
